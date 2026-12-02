@@ -6,11 +6,9 @@ close all
 %  STEP 1 - LOAD SI TTC DATA
 %  =========================================================
 
-
-folderName = 'RawData_CorneringTTC5_Matlab_SI';
+projectFolder = fileparts(fileparts(mfilename('fullpath')));
 fileName = 'B1464run23.mat';
-
-filePath = fullfile(folderName,fileName);
+filePath = fullfile(projectFolder, 'Data', fileName);
 
 if ~isfile(filePath)
     error('Data file not found: %s',filePath)
