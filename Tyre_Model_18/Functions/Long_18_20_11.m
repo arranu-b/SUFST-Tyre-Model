@@ -1,20 +1,4 @@
 %% LONGITUDINAL TYRE MODEL USING SL
-%
-% Uses:
-%   SL = slip ratio based on effective radius RE
-%
-% The TTC documentation states:
-%   SL = 0 gives FX = 0
-%
-% This script:
-%   1. Loads the longitudinal run
-%   2. Cleans the data
-%   3. Selects SA approximately 0 deg and IA approximately 0 deg
-%   4. Separates the four load cases
-%   5. Creates representative curves
-%   6. Fits a bounded longitudinal Magic Formula
-%   7. Checks effective and loaded radius
-%
 % Expected metric units:
 %   FX, FZ  = N
 %   SL      = dimensionless
@@ -30,11 +14,16 @@ close all;
 
 %% 1. LOAD DATA
 
-scriptFolder = fileparts(mfilename('fullpath'));
+projectFolder = fileparts(fileparts(mfilename('fullpath')));
+fileName = 'B1464run29.mat';
 
-dataFile = fullfile(scriptFolder,'RawData_DriveBrakeTTC5_Matlab_SI','B1464run29.mat');
-load(dataFile);
+filePath = fullfile(projectFolder, 'Data', fileName);
 
+if ~isfile(filePath)
+    error('Data file not found: %s', filePath);
+end
+
+load(filePath);
 
 %% 2. CHECK REQUIRED CHANNELS
 
